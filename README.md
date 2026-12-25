@@ -10,25 +10,22 @@ Batch keyword search for PubMed. Runs a list of search terms and exports all mat
 - Filters by publication year
 - Uses the official NCBI E-utilities API, no web scraping
 
-## Requirements
-
-- Python 3
-- requests
-- pandas
-- openpyxl
-
 ## Installation
 
+Requires Python 3.
+
 ```bash
-pip install -r requirements.txt
+pip install requests pandas openpyxl
 ```
 
 ## Usage
 
-Edit the settings at the top of `pubmed_lit_review.py`:
+Edit the settings at the top of `pubmed-lit-review.py`:
 
 ```python
 EMAIL = "your.email@example.com"
+
+OUT_DIR = "output"
 
 KEYWORDS = [
     "first search term",
@@ -39,20 +36,20 @@ KEYWORDS = [
 Run the script:
 
 ```bash
-python pubmed_lit_review.py
+python pubmed-lit-review.py
 ```
 
-Results are saved to `output/pubmed_results.xlsx`. Close this file in Excel before running the script again.
+Results are saved in the `OUT_DIR` folder as `ICE_element_NCBI_download.xlsx`. Close this file in Excel before running the script again.
 
 ## Configuration
 
 | Setting | Default | Description |
 |---|---|---|
-| `EMAIL` | none | Contact email requested by NCBI |
+| `EMAIL` | set before running | Contact email requested by NCBI |
+| `OUT_DIR` | set before running | Output folder, created if missing |
 | `KEYWORDS` | example terms | Search terms, each searched separately |
 | `YEAR_MIN` | `2020` | Earliest publication year (`None` for all years) |
 | `MAX_PER_KEYWORD` | `30` | Maximum papers per keyword |
-| `OUT_DIR` | `output` | Output folder |
 | `NCBI_API_KEY` | empty | Optional [NCBI API key](https://www.ncbi.nlm.nih.gov/account/settings/) for faster searches |
 
 ## Output
