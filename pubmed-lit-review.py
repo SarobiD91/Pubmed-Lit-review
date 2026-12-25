@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-ICE literature-review harvester  (PubMed only -- fully sanctioned API).
+ICE literature-review harvester  (PubMed only: fully sanctioned API).
 
 Searches PubMed via NCBI's official E-utilities API for keywords describing
 HOW integrative and conjugative elements (ICEs) are identified and extracted
